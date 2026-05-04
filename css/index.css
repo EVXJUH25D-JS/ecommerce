@@ -14,3 +14,7 @@ main {
   max-width: 60rem;
   box-sizing: border-box;
 }
+
+.error {
+  color: red;
+}
