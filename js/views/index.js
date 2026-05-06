@@ -1,5 +1,6 @@
 import { apiGetProducts } from "../api/product.js";
 import { addProductToCart } from "../cart.js";
+import { renderCartContent } from "./cart.js";
 
 const recommendedProductsGrid = document.getElementById(
   "recommended-products-grid",
@@ -59,6 +60,10 @@ function renderProductGrid(gridElement, products) {
 }
 
 function createProductCard(product) {
+  const link = document.createElement("a");
+  link.href = "/product.html?productId=" + product.id;
+  link.classList.add("product-card-link");
+
   const article = document.createElement("article");
   const imgWrapper = document.createElement("div");
   const info = document.createElement("div");
@@ -78,19 +83,22 @@ function createProductCard(product) {
   imgWrapper.append(thumbnail);
   info.append(title, brand);
   article.append(imgWrapper, info);
+  link.append(article)
 
   // TODO: Remove later
   const tempBtn = document.createElement("button");
   tempBtn.textContent = "Add to cart";
 
-  tempBtn.addEventListener("click", () => {
-    addProductToCart(product);
-    // TODO: render updated cart
+  tempBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    event.preventDefault();
+    const cart = addProductToCart(product);
+    renderCartContent(cart);
   });
 
   article.append(tempBtn);
 
-  return article;
+  return link;
 }
 
 function createErrorDescription(error) {

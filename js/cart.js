@@ -8,11 +8,13 @@ function addProductToCart(product) {
   }
 
   saveCart(cart);
+  return cart;
 }
 
 function removeProductFromCart(productId) {
-  const cart = loadCart();
-  saveCart(cart.filter((all) => all.product.id !== productId));
+  const cart = loadCart().filter((all) => all.product.id !== productId);
+  saveCart(cart);
+  return cart;
 }
 
 function incrementProductAmountInCart(productId) {
@@ -22,10 +24,11 @@ function incrementProductAmountInCart(productId) {
     existing.amount++;
     saveCart(cart);
   }
+  return cart;
 }
 
 function decrementProductAmountInCart(productId) {
-  const cart = loadCart();
+  let cart = loadCart();
   const existing = cart.find((all) => all.product.id === productId);
   if (!existing) {
     return;
@@ -33,10 +36,11 @@ function decrementProductAmountInCart(productId) {
 
   existing.amount--;
   if (existing.amount <= 0) {
-    saveCart(cart.filter((all) => all.product.id !== productId));
-  } else {
-    saveCart(cart);
+    cart = cart.filter((all) => all.product.id !== productId);
   }
+
+  saveCart(cart);
+  return cart;
 }
 
 function clearCart() {
@@ -58,4 +62,5 @@ export {
   incrementProductAmountInCart,
   decrementProductAmountInCart,
   clearCart,
+  loadCart
 };

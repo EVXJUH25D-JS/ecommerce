@@ -1,0 +1,171 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Ecommerce</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single+Ink:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="css/product.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/product-grid.css" />
+    <link rel="stylesheet" href="css/product-card.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/button.css" />
+    <link rel="stylesheet" href="css/cart.css" />
+
+    <script src="js/main.js" type="module"></script>
+    <script src="js/views/product.js" type="module"></script>
+</head>
+
+<body>
+    <header>
+        <nav id="desktop-nav">
+            <div>
+                <div class="logo-wrapper">
+                    <img src="assets/logo.png" width="100%" />
+                </div>
+                <ul class="nav-links">
+                    <li>
+                        <a href="/">Home</a>
+                    </li>
+                    <li>
+                        <a href="#">Shop</a>
+                    </li>
+                    <li>
+                        <a href="#">Recommended</a>
+                    </li>
+                    <li>
+                        <a href="#">Featured</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <input class="nav-search" />
+                <button id="cart-btn" class="btn cart-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="black">
+                        <path
+                            d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z" />
+                    </svg>
+                </button>
+                <button class="btn btn-primary">Sign Up</button>
+                <button class="btn btn-secondary">Sign In</button>
+            </div>
+        </nav>
+
+        <nav id="hamburger-nav">
+            <div>
+                <div class="logo-wrapper">
+                    <img src="assets/logo.png" width="100%" />
+                </div>
+                <button class="btn cart-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                        fill="black">
+                        <path
+                            d="M240-80q-33 0-56.5-23.5T160-160v-480q0-33 23.5-56.5T240-720h80q0-66 47-113t113-47q66 0 113 47t47 113h80q33 0 56.5 23.5T800-640v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-480h-80v80q0 17-11.5 28.5T600-520q-17 0-28.5-11.5T560-560v-80H400v80q0 17-11.5 28.5T360-520q-17 0-28.5-11.5T320-560v-80h-80v480Zm160-560h160q0-33-23.5-56.5T480-800q-33 0-56.5 23.5T400-720ZM240-160v-480 480Z" />
+                    </svg>
+                </button>
+                <div id="hamburger-btn">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+
+            <div id="hamburger-menu" class="hidden">
+                <button id="hamburger-close-btn">X</button>
+                <input class="nav-search" />
+                <ul class="nav-links">
+                    <li>
+                        <a href="/">Home</a>
+                    </li>
+                    <li>
+                        <a href="#">Shop</a>
+                    </li>
+                    <li>
+                        <a href="#">Recommended</a>
+                    </li>
+                    <li>
+                        <a href="#">Featured</a>
+                    </li>
+                </ul>
+
+                <button class="btn btn-primary">Sign Up</button>
+                <button class="btn btn-secondary">Sign In</button>
+            </div>
+        </nav>
+    </header>
+
+    <script>
+        const hamburgerBtn = document.getElementById("hamburger-btn");
+        const hamburgerMenu = document.getElementById("hamburger-menu");
+        const hamburgerClose = document.getElementById("hamburger-close-btn");
+
+        hamburgerBtn.addEventListener("click", () => {
+            hamburgerMenu.classList.remove("hidden");
+            hamburgerMenu.classList.add("visible");
+        });
+
+        hamburgerClose.addEventListener("click", () => {
+            hamburgerMenu.classList.remove("visible");
+            hamburgerMenu.classList.add("hidden");
+        });
+    </script>
+
+    <main>
+        <section>
+            <h1 id="product-title"></h1>
+            <div class="product-thumbnail-wrapper">
+                <img id="product-thumbnail" />
+            </div>
+
+            <p id="product-description"></p>
+
+            <button id="add-to-cart-btn" class="btn btn-secondary">Add to cart</button>
+        </section>
+
+        <section>
+            <button id="like-btn">Likes: 0</button>
+            <button id="dislike-btn">Dislikes: 0</button>
+        </section>
+
+        <section>
+            <h2>Comments</h2>
+
+            <form id="comment-form">
+                <label>Comment</label>
+                <input id="comment-input" />
+                <button type="submit">Write comment</button>
+            </form>
+            <ul id="comments"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            Developed by
+            <a href="https://github.com/EVXJUH25D-HTMLCSS">EVXJUH25D</a>
+        </p>
+        <div>
+            Link to
+            <a href="https://github.com/EVXJUH25D-HTMLCSS/ecommerce">
+                <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="black"
+                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+            </a>
+        </div>
+    </footer>
+</body>
+
+</html>
